@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Monitoring System</title>
+    <meta name="description" content="Premium Student Monitoring System for Attendance and Grades">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <!-- Login View -->
+    <div id="login-view" class="login-container">
+        <div class="glass-panel login-card">
+            <h2 class="mb-2"><i class="fa-solid fa-graduation-cap" style="color: var(--primary-light); margin-right: 10px;"></i> SMS Portal</h2>
+            <p class="mb-2" style="color: var(--text-secondary);">Enter your credentials to access your dashboard</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" class="input-glass" required autocomplete="username">
+                </div>
+                <div class="form-group mb-2">
+                    <label>Password</label>
+                    <input type="password" id="password" class="input-glass" required autocomplete="current-password">
+                </div>
+                <div id="login-error" class="hidden" style="color: var(--danger); margin-bottom: 1rem; font-size: 0.9rem;"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App View -->
+    <div id="app" class="hidden">
+        <aside id="sidebar">
+            <div style="padding: 2rem 1.5rem; font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--glass-border);">
+                <i class="fa-solid fa-graduation-cap" style="color: var(--primary-light);"></i> SMS
+            </div>
+            <nav id="nav-menu" style="margin-top: 1rem; flex: 1;">
+                <!-- Injected via JS -->
+            </nav>
+        </aside>
+        
+        <main id="main-content">
+            <header id="topbar">
+                <div id="page-title" style="font-weight: 500; font-size: 1.25rem;">Dashboard</div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div id="user-profile">
+                        <span id="user-fullname">User</span>
+                        <span id="user-role" class="badge" style="background: rgba(255,255,255,0.1); margin-left: 0.5rem;">Role</span>
+                    </div>
+                    <button id="logout-btn" class="btn" style="background: transparent; border: 1px solid var(--glass-border); color: var(--text-primary); padding: 0.5rem 0.75rem;">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <div id="view-container">
+                <!-- Dynamic Routes Load Here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendance-modal" class="hidden" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:100; display:flex; align-items:center; justify-content:center;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px;">
+            <h3 class="mb-2">Mark Attendance</h3>
+            <div id="attendance-form-container"></div>
+            <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1.5rem;">
+                <button class="btn" onclick="document.getElementById('attendance-modal').classList.add('hidden')">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveAttendance()">Save Attendance</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grade Modal -->
+    <div id="grade-modal" class="hidden" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:100; display:flex; align-items:center; justify-content:center;">
+        <div class="glass-panel" style="width: 100%; max-width: 400px;">
+            <h3 class="mb-2">Enter Grade</h3>
+            <input type="hidden" id="grade-enrollment-id">
+            <div class="form-group">
+                <label>Assessment Name</label>
+                <input type="text" id="grade-assessment" class="input-glass" placeholder="e.g. Midterm">
+            </div>
+            <div class="form-group" style="display:flex; gap:1rem;">
+                <div style="flex:1">
+                    <label>Score</label>
+                    <input type="number" id="grade-score" class="input-glass" step="0.1">
+                </div>
+                <div style="flex:1">
+                    <label>Max Score</label>
+                    <input type="number" id="grade-max" class="input-glass" value="100.0">
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1.5rem;">
+                <button class="btn" onclick="document.getElementById('grade-modal').classList.add('hidden')">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveGrade()">Save Grade</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
